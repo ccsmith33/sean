@@ -1,0 +1,67 @@
+project:
+  name: Hackathon
+  description: Webapp-optimized BMAD Swarm for fullstack web applications
+  type: webapp
+stack:
+  language: TypeScript
+agents:
+  orchestrator:
+    file: .claude/agents/orchestrator.md
+  researcher:
+    file: .claude/agents/researcher.md
+  strategist:
+    file: .claude/agents/strategist.md
+  architect:
+    file: .claude/agents/architect.md
+  story-engineer:
+    file: .claude/agents/story-engineer.md
+  frontend-developer:
+    file: .claude/agents/frontend-developer.md
+  backend-developer:
+    file: .claude/agents/backend-developer.md
+  reviewer:
+    file: .claude/agents/reviewer.md
+  qa:
+    file: .claude/agents/qa.md
+  ideator:
+    file: .claude/agents/ideator.md
+  retrospective:
+    file: .claude/agents/retrospective.md
+  devops:
+    file: .claude/agents/devops.md
+  security:
+    file: .claude/agents/security.md
+  tech-writer:
+    file: .claude/agents/tech-writer.md
+methodology:
+  autonomy: auto
+  phases:
+    ideation:
+      enabled: true
+      default_skip: true
+    exploration:
+      enabled: true
+      default_skip: true
+    definition:
+      enabled: true
+      lightweight: true
+    design:
+      enabled: true
+    implementation:
+      enabled: true
+      parallel_devs: 2
+      review_mode: per-epic
+      retrospective: end-only
+    delivery:
+      enabled: false
+      merged_into: implementation
+  quality:
+    require_tests: true
+    require_review: true
+    require_human_approval:
+      - prd
+      - architecture
+    webapp_quality_gates: methodology/webapp/quality-gates.md
+output:
+  artifacts_dir: ./artifacts
+  code_dir: ./src
